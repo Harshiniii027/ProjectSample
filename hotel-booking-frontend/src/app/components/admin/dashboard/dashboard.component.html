@@ -1,0 +1,35 @@
+<div class="container mt-4">
+  <h2 style="color: white;">Admin Dashboard</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-title">Hotels</div>
+      <div class="stat-value">{{ totalHotels }}</div>
+      <a routerLink="/admin/hotels" class="stat-link">Manage</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Rooms</div>
+      <div class="stat-value">{{ totalRooms }}</div>
+      <a routerLink="/admin/rooms" class="stat-link">Manage</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Users</div>
+      <div class="stat-value">{{ totalUsers }}</div>
+      <a routerLink="/admin/users" class="stat-link">Manage</a>
+    </div>
+    <div class="stat-card">
+      <div class="stat-title">Bookings</div>
+      <div class="stat-value">{{ totalBookings }}</div>
+      <a routerLink="/admin/bookings" class="stat-link">View</a>
+    </div>
+  </div>
+
+  <div class="quick-actions">
+    <h4>Quick Actions</h4>
+    <div class="action-list">
+      <a routerLink="/admin/hotels">➕ Add New Hotel</a>
+      <a routerLink="/admin/rooms">🛏️ Add New Room</a>
+      <a routerLink="/admin/promotions">🎟️ Create Promotion</a>
+      <a routerLink="/admin/users">👤 Create Admin User</a>
+    </div>
+  </div>
+</div>

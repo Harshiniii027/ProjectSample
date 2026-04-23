@@ -1,0 +1,40 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-avatar">👤</div>
+      <h2>My Profile</h2>
+      <p>Your personal account information</p>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-state" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading profile...</p>
+    </div>
+
+    <!-- Profile Content -->
+    <div class="profile-details" *ngIf="!isLoading">
+      <div class="detail-row">
+        <div class="detail-label">Full Name</div>
+        <div class="detail-value">{{ userName }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Email Address</div>
+        <div class="detail-value">{{ userEmail }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Account Role</div>
+        <div class="detail-value">
+          <span class="role-badge" [class.role-admin]="userRole === 'Admin'">
+            {{ userRole }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-actions" *ngIf="!isLoading">
+      <button class="btn-back" routerLink="/">Back to Home</button>
+      <button class="btn-dashboard" routerLink="/user-dashboard">Go to Dashboard</button>
+    </div>
+  </div>
+</div>

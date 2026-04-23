@@ -1,0 +1,86 @@
+<div class="container mt-4">
+  <!-- Header -->
+  <div class="manage-header">
+    <h2>Manage Promotions</h2>
+    <button class="btn-add" (click)="openForm()">+ Add Promotion</button>
+  </div>
+
+  <!-- Add/Edit Form Card -->
+  <div class="form-card" *ngIf="showForm">
+    <form [formGroup]="promoForm" (ngSubmit)="save()">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Promotion Code</label>
+          <input formControlName="code" placeholder="e.g., SUMMER25">
+        </div>
+        <div class="form-group">
+          <label>Discount Type</label>
+          <select formControlName="discountType">
+            <option value="Percentage">Percentage (%)</option>
+            <option value="Fixed">Fixed Amount ($)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Discount Value</label>
+          <input type="number" formControlName="discountValue" placeholder="e.g., 20">
+        </div>
+        <div class="form-group">
+          <label>Valid From</label>
+          <input type="date" formControlName="validFrom">
+        </div>
+        <div class="form-group">
+          <label>Valid To</label>
+          <input type="date" formControlName="validTo">
+        </div>
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="isActive">
+            <span>Active</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn-save">Save</button>
+        <button type="button" class="btn-cancel" (click)="resetForm()">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Promotions Table -->
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Code</th>
+          <th>Type & Value</th>
+          <th>Valid From</th>
+          <th>Valid To</th>
+          <th>Active</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of promotions">
+          <td>{{ p.id }}</td>
+          <td>{{ p.code }}</td>
+          <td>
+            <span *ngIf="p.discountType === 'Percentage'">{{ p.discountValue }}%</span>
+            <span *ngIf="p.discountType === 'Fixed'">${{ p.discountValue }}</span>
+          </td>
+          <td>{{ p.validFrom | date:'shortDate' }}</td>
+          <td>{{ p.validTo | date:'shortDate' }}</td>
+          <td>
+            <span class="status-badge" [class.active]="p.isActive" [class.inactive]="!p.isActive">
+              {{ p.isActive ? 'Active' : 'Inactive' }}
+            </span>
+          </td>
+          <td>
+            <button class="btn-edit" (click)="edit(p)">Edit</button>
+            <button class="btn-delete" (click)="delete(p.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+
+/* Make date input calendar icon visible on dark backgrounds */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.8) sepia(1) hue-rotate(320deg) brightness(1.2);
+  cursor: pointer;
+}
+:root {
+  --gold: #c9a84c;
+  --gold-light: #e8c97a;
+  --gold-dim: rgba(201, 168, 76, 0.12);
+  --dark-base: #0a0a0f;
+  --dark-surface: #111118;
+  --dark-card: #16161f;
+  --dark-border: rgba(201, 168, 76, 0.18);
+  --text-primary: #f0ece0;
+  --text-muted: #7a7670;
+  --sidebar-w: 260px;
+  --navbar-h: 62px;
+  --transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--dark-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-layout {
+  display: flex;
+  flex: 1;
+}
+
+/* Default content (logged‑in) – has sidebar margin */
+.content {
+  flex: 1;
+  padding: 36px 40px;
+  margin-left: var(--sidebar-w);
+  margin-top: var(--navbar-h);
+  min-height: calc(100vh - var(--navbar-h));
+  background: var(--dark-base);
+  transition: margin-left 0.2s ease;
+}
+
+/* When user is NOT logged in – full width, no sidebar margin */
+.content.full-width {
+  margin-left: 0 !important;
+  padding: 36px 40px;
+}
+
+@media (max-width: 768px) {
+  .content {
+    margin-left: 0;
+    padding: 20px 16px;
+    margin-top: var(--navbar-h);
+  }
+}
